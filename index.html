@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CRUD Entity — Variation 1</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<h1 class="page-title">Entity Manager</h1>
+<p class="page-sub">Create, view, update and delete records.</p>
+
+<div class="layout">
+
+  <!-- FORM -->
+  <aside class="form-panel">
+    <div class="panel-title">Manage Record</div>
+    <div class="mode-badge create" id="modeBadge">+ Create Mode</div>
+
+    <div class="field">
+      <label>Full Name</label>
+      <input type="text" id="fName" placeholder="e.g. Maria Santos" />
+    </div>
+    <div class="field">
+      <label>Age</label>
+      <input type="number" id="fAge" placeholder="e.g. 20" />
+    </div>
+    <div class="field">
+      <label>Gender</label>
+      <select id="fGender">
+        <option value="">— Select —</option>
+        <option>Male</option>
+        <option>Female</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Email</label>
+      <input type="email" id="fEmail" placeholder="email@example.com" />
+    </div>
+    <div class="field">
+      <label>Status</label>
+      <select id="fStatus">
+        <option value="Active">Active</option>
+        <option value="Inactive">Inactive</option>
+      </select>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="submitForm()">
+        <span id="submitLabel">Add</span>
+      </button>
+      <button class="btn btn-cancel" id="cancelBtn" onclick="cancelEdit()" style="display:none;">
+        Cancel
+      </button>
+    </div>
+  </aside>
+
+  <!-- TABLE -->
+  <section class="table-panel">
+    <div class="table-top">
+      <span>All Records</span>
+      <span class="count-badge" id="countBadge">0 entries</span>
+    </div>
+    <input class="search-input" type="text" id="searchInput" placeholder="Search by name or email..." oninput="render()" />
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Age</th>
+          <th>Gender</th>
+          <th>Email</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+    <div class="empty" id="emptyMsg" style="display:none;">No records found.</div>
+  </section>
+
+</div>
+
+<!-- DELETE MODAL -->
+<div class="modal-overlay" id="delModal">
+  <div class="modal">
+    <h3>Delete Record</h3>
+    <p id="delModalMsg">Are you sure you want to delete this record?</p>
+    <div class="modal-btns">
+      <button class="btn-modal-cancel" onclick="closeModal()">Cancel</button>
+      <button class="btn-confirm-del" onclick="confirmDelete()">Delete</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
